@@ -2432,9 +2432,9 @@ dependencies = [
 
 [[package]]
 name = "nondestructive"
-version = "0.0.29"
+version = "0.0.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a3b9f05fde5972a499cd968895b35b065df62ad76dc5b2d188ac0dfbf0d50e9d"
+checksum = "7990064434511a058e8174702febdebbb15348802f21679a2947afc05ee7cab1"
 dependencies = [
  "bstr",
  "itoa",
@@ -4127,13 +4127,9 @@ dependencies = [
 
 [[package]]
 name = "twox-hash"
-version = "1.6.3"
+version = "2.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97fee6b57c6a41524a810daee9286c02d7752c4253064d0b05472833a438f675"
-dependencies = [
- "cfg-if",
- "static_assertions",
-]
+checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
 
 [[package]]
 name = "typenum"
