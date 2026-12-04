@@ -179,7 +179,7 @@ jobs:
         run: gh release edit "$TAG_NAME" --draft=false --repo=electronicarts/helmci
 
       - name: Build | Add Artifacts to Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: helmci-*/helmci-*
           tag_name: ${{ needs.release_please.outputs.tag_name }}
