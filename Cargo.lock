@@ -2432,9 +2432,9 @@ dependencies = [
 
 [[package]]
 name = "nondestructive"
-version = "0.0.31"
+version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "55b1b86fab2298fe584749e3a0cef2341cd0a4b3a0057edbdd7ec316c2f9ca94"
+checksum = "eb67b43200f5deecf175d9078b08689e894bd3e268db53f7b5f4ea2ecb971d8c"
 dependencies = [
  "bstr",
  "itoa",
