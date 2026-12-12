@@ -19,13 +19,26 @@ jobs:
     - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
       with:
         determinate:  true
+        # cache-nix-action can only merge the store database schema of the
+        # Nix shipped with installer v3.24.5; v3.25.0 installs a Nix with
+        # one more ValidPaths column. Drop the pin when cache-nix-action
+        # supports the newer schema:
+        # https://github.com/nix-community/cache-nix-action/issues/372
+        source-tag: v3.24.5
+    - name: Identify Nix store database schema
+      id: nix-schema
+      run: |
+        schema=$(sudo sqlite3 -readonly /nix/var/nix/db/db.sqlite \
+          "SELECT type, name, tbl_name, coalesce(sql, '') FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type, name;")
+        test -n "$schema"
+        echo "hash=$(printf '%s' "$schema" | sha256sum | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
     - name: Restore and cache Nix store
       uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
       with:
         # restore and save a cache using this key
-        primary-key: nix-${{ runner.os }}-${{ hashFiles('**/*.nix', '**/flake.lock') }}
+        primary-key: nix-${{ runner.os }}-schema-${{ steps.nix-schema.outputs.hash }}-${{ hashFiles('**/*.nix', '**/flake.lock') }}
         # if there's no cache hit, restore a cache by this prefix
-        restore-prefixes-first-match: nix-${{ runner.os }}-
+        restore-prefixes-first-match: nix-${{ runner.os }}-schema-${{ steps.nix-schema.outputs.hash }}-
         # collect garbage until Nix store size (in bytes) is at most this number
         # before trying to save a new cache
         gc-max-store-size-linux: 1073741824
