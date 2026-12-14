@@ -3562,9 +3562,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "slack-morphism"
-version = "2.34.0"
+version = "2.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51575c6db68b370080453568ab98ed13a62bfed046c49c68fc043b4331e4f8ae"
+checksum = "dcc01498cfef53e348d81ec44459e4ec4a94445809255efd7bb0b9bb2fd368b6"
 dependencies = [
  "async-recursion",
  "async-trait",
