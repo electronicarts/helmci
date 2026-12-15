@@ -14,7 +14,7 @@ reason = "RUSTSEC-2026-0440: upstream ended maintenance; all versions are deprec
 
 [[PackageOverrides]]
 name = "chrono"
-version = "0.4.45"
+version = "0.4.46"
 ecosystem = "crates.io"
 vulnerability.ignore = true
 reason = "RUSTSEC-2026-0543: unmaintained advisory, no patched versions exist. Transitive dependency of oci-client (helmci itself uses jiff); remove once oci-client drops chrono."
