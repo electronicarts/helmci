@@ -7,7 +7,7 @@ pub struct Meta {
     pub name: String,
     pub version: String,
     pub sha256_hash: Sha256Hash,
-    pub created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub created: Option<jiff::Timestamp>,
     pub repo: RepoSpecific,
     pub size: u64,
 }

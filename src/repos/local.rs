@@ -122,7 +122,7 @@ impl Entry {
             name: self.name.clone(),
             version: self.version.clone(),
             sha256_hash: sha256_hash.clone(),
-            created: Some(chrono::Utc::now().fixed_offset()),
+            created: Some(jiff::Timestamp::now()),
             repo: RepoSpecific::Helm,
             size,
         };

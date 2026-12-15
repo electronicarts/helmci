@@ -195,7 +195,7 @@ struct GitlabSection {
 impl GitlabSection {
     fn start(&self) {
         #[allow(clippy::cast_sign_loss)]
-        let start = chrono::offset::Utc::now().timestamp() as u64 - self.duration.as_secs();
+        let start = jiff::Timestamp::now().as_second() as u64 - self.duration.as_secs();
         println!(
             "\x1B[0Ksection_start:{}:{}[collapsed=true]\r\x1B[0K{}",
             start, self.name, self.title
@@ -204,7 +204,7 @@ impl GitlabSection {
     fn stop(&self) {
         println!(
             "\x1B[0Ksection_end:{}:{}[collapsed=true]\r\x1B[0K",
-            chrono::offset::Utc::now().timestamp(),
+            jiff::Timestamp::now().as_second(),
             self.name,
         );
     }

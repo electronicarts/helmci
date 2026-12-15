@@ -42,7 +42,7 @@ pub enum Error {
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct Entry {
-    created: chrono::DateTime<chrono::FixedOffset>,
+    created: jiff::Timestamp,
     description: String,
     digest: Option<Sha256Hash>,
     home: Option<String>,
@@ -130,7 +130,7 @@ impl Entry {
 pub struct Repo {
     api_version: String,
     entries: HashMap<String, Vec<Entry>>,
-    generated: chrono::DateTime<chrono::FixedOffset>,
+    generated: jiff::Timestamp,
     #[serde(skip)]
     base_url: Option<Url>,
 }
@@ -220,7 +220,6 @@ impl Repo {
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used)]
-    use chrono::DateTime;
 
     use super::*;
 
@@ -268,7 +267,9 @@ generated: 2016-10-06T16:23:20.499029981-06:00
         assert_eq!(text.entries.len(), 2);
         assert_eq!(
             text.generated,
-            DateTime::parse_from_rfc3339("2016-10-06T16:23:20.499029981-06:00").unwrap()
+            "2016-10-06T16:23:20.499029981-06:00"
+                .parse::<jiff::Timestamp>()
+                .unwrap()
         );
     }
 

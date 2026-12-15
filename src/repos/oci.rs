@@ -31,7 +31,7 @@ pub enum Error {
     #[error("Invalid JSON")]
     InvalidJson(#[from] serde_json::Error),
     #[error("Invalid date: {0}")]
-    InvalidDate(#[from] chrono::ParseError),
+    InvalidDate(#[from] jiff::Error),
     #[error("Failed to retrieve docker credentials: {0}")]
     CredentialRetrieval(#[from] CredentialRetrievalError),
     #[error("Unsupported docker credentials")]
@@ -207,7 +207,7 @@ fn file_to_chart(
     file_path: PathBuf,
     name: &str,
     version: &str,
-    created: Option<chrono::DateTime<chrono::FixedOffset>>,
+    created: Option<jiff::Timestamp>,
     sha256_hash: Sha256Hash,
     expected_size: Option<u64>,
     manifest_digest: String,

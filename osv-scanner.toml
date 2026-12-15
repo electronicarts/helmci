@@ -17,4 +17,4 @@ name = "chrono"
 version = "0.4.45"
 ecosystem = "crates.io"
 vulnerability.ignore = true
-reason = "RUSTSEC-2026-0543: unmaintained advisory, no patched versions exist. Chrono is used directly for date handling and UTC timestamps; evaluate migration to a maintained date/time crate separately."
+reason = "RUSTSEC-2026-0543: unmaintained advisory, no patched versions exist. Transitive dependency of oci-client (helmci itself uses jiff); remove once oci-client drops chrono."
