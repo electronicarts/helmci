@@ -284,9 +284,9 @@ dependencies = [
 
 [[package]]
 name = "aws-sdk-ecr"
-version = "1.146.0"
+version = "1.147.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9d110f37320e019e1b3897f3d28848bfbffa364cfc4803ee3acdd507b498ca88"
+checksum = "1e10d8f7fa0ab1c2ee67bd5135d7566a9c002dde38e1f298c2aa5df7c8b04d84"
 dependencies = [
  "arc-swap",
  "aws-credential-types",
