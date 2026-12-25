@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.10](https://github.com/electronicarts/helmci/compare/v2.1.9...v2.1.10) (2026-12-25)
+
+
+### Bug Fixes
+
+* **osv:** update chrono override to 0.4.46 ([729a987](https://github.com/electronicarts/helmci/commit/729a987de23ab450c03f8fce4d8309b5032a0b59))
+
 ## [2.1.9](https://github.com/electronicarts/helmci/compare/v2.1.8...v2.1.9) (2026-10-27)
 
 
