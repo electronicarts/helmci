@@ -3192,7 +3192,6 @@ dependencies = [
  "aws-lc-rs",
  "log",
  "once_cell",
- "ring",
  "rustls-pki-types",
  "rustls-webpki",
  "subtle",
@@ -3595,9 +3594,9 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "slack-morphism"
-version = "2.35.0"
+version = "2.36.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dcc01498cfef53e348d81ec44459e4ec4a94445809255efd7bb0b9bb2fd368b6"
+checksum = "6d83ccae1a087beac0f1b9dd54f0d1faba7bf1203aada99a082a21520e6af9e1"
 dependencies = [
  "async-recursion",
  "async-trait",
@@ -3619,6 +3618,7 @@ dependencies = [
  "mime_guess",
  "rand 0.10.2",
  "rsb_derive",
+ "rustls",
  "rvstruct",
  "serde",
  "serde_json",
